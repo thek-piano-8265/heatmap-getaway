@@ -1,0 +1,6 @@
+node_modules/
+out/
+qa/
+*.mp4
+*.wav
+.env

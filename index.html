@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEATMAP: the city learns how you drive</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud">
+  <div id="top-left"><div id="cash">$0</div><div id="garage" class="txt"></div><div id="flat" class="txt">FLAT TYRES</div></div>
+  <div id="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+  <div id="read">
+    <div class="label txt">THE CITY'S READ ON YOUR NEXT TURN</div>
+    <div class="row" id="read-L"><span class="ar">⬅</span><span class="bar"><i></i></span><span class="pct txt"></span></div>
+    <div class="row" id="read-S"><span class="ar">⬆</span><span class="bar"><i></i></span><span class="pct txt"></span></div>
+    <div class="row" id="read-R"><span class="ar">➡</span><span class="bar"><i></i></span><span class="pct txt"></span></div>
+    <div class="row" id="read-U"><span class="ar">⬇</span><span class="bar"><i></i></span><span class="pct txt"></span></div>
+    <div class="label txt small">TRUSTS YOUR RHYTHM ◀▶ YOUR STREETS</div>
+    <div class="trustbar"><i id="trust"></i></div>
+    <div id="readflash"></div>
+  </div>
+  <canvas id="minimap" width="200" height="200"></canvas>
+  <div id="bustwrap"><i id="bust"></i></div>
+  <div id="toast" class="txt"></div>
+  <div id="gains" class="txt"></div>
+  <div id="pause" class="txt">PAUSED · Esc to resume</div>
+</div>
+
+<div id="title" class="screen">
+  <h1 class="txt">HEATMAP</h1>
+  <p class="tag txt">You did the heist. Now get away. The city learns how you drive.</p>
+  <p id="casefile-line" class="txt"></p>
+  <ul class="how txt">
+    <li>Every intersection, the city bets on your next turn. Red arrows show its bet.</li>
+    <li>Roadblocks drop where it is surest. Cruisers wait where it thinks you will be.</li>
+    <li>Turns it fails to predict pay a surprise bonus. Grab green cash bags for more.</li>
+    <li>Garages open at 0:45, and only when no cop is close.</li>
+  </ul>
+  <p class="keys txt">W A S D / arrows drive · Space handbrake · H case-file heat view · X x-ray (what the dispatcher sees) · M mute · Esc pause · gamepad works too</p>
+  <button id="start-btn" class="txt">START THE GETAWAY (Enter)</button>
+</div>
+
+<div id="debrief" class="screen">
+  <h2 id="db-head" class="txt">BUSTED</h2>
+  <div class="db-body">
+    <canvas id="db-map" width="420" height="420"></canvas>
+    <div class="db-side txt">
+      <div id="db-stats"></div>
+      <h3>What the city learned about you</h3>
+      <ul id="db-habits"></ul>
+      <p id="db-trust"></p>
+      <p class="small">How well it reads you, run by run</p>
+      <canvas id="db-spark" width="220" height="50"></canvas>
+      <p class="legend"><i class="dot red"></i> predicted turn <i class="dot cyan"></i> surprise <i class="dot heat"></i> your streets, all runs</p>
+      <div class="btns"><button id="again-btn">RUN AGAIN (Enter)</button><button id="burn-btn" class="ghost">Burn the case file</button></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
