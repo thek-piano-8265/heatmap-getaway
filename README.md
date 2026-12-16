@@ -47,6 +47,18 @@ Why it is fun rather than unfair: the model's bet is always visible, so every in
 mind game. You can play into it, bluff it, or burn your own habits on purpose. The scoring rewards
 exactly the thing the model is worst at.
 
+## How it was built (tools, models and what each one did)
+
+This is an AI-built entry: the game was made with a coding agent, and every line of it was reviewed and tested before it was kept.
+
+| Tool / model | What it did |
+|---|---|
+| **Claude (Anthropic), via Claude Code** | Wrote and refactored the game code (`src/`, `scripts/`, `tools/`), the 12 Node tests, the balance script, the README and the architecture notes, working from a design brief; ran the tests and the headless smoke runs and fixed what they found. |
+| **Offline scripts (no model)** | `tools/record.py` renders the trailer frame by frame and synthesises its soundtrack offline; `scripts/balance.mjs` batch-simulates runs. |
+| **three.js (open source)** | Rendering library, vendored in `vendor/`. |
+
+The in-game models listed above are small statistical learners written by hand; they are not generated assets and no generative model runs while you play.
+
 ## Run it locally
 
 It is a static site with no build step. Serve the folder with any static server:

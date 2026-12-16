@@ -314,9 +314,12 @@ export class View {
     const fx = Math.cos(p.heading), fz = Math.sin(p.heading);
     const xr = this.xray && sim.state === 'run' ? 1.9 : 1;
     const back = (22 + p.speed * 0.26) * (xr > 1 ? 1.3 : 1), up = (36 + p.speed * 0.3) * xr;
-    const desired = new THREE.Vector3(p.x - fx * back, up, p.z - fz * back);
-    this.camPos.lerp(desired, 1 - Math.exp(-dt * 3));
-    const ahead = xr > 1 ? 28 : 10;
+    // Optional capture rig (trailer recording only): window.__cam = { back, up, ahead } overrides the chase camera.
+    const rig = (typeof window !== 'undefined' && window.__cam) || null;
+    const desired = rig ? new THREE.Vector3(p.x - fx * rig.back, rig.up, p.z - fz * rig.back)
+                        : new THREE.Vector3(p.x - fx * back, up, p.z - fz * back);
+    this.camPos.lerp(desired, 1 - Math.exp(-dt * (rig && rig.snap ? 30 : 3)));
+    const ahead = rig ? rig.ahead : (xr > 1 ? 28 : 10);
     this.camLook.lerp(new THREE.Vector3(p.x + fx * ahead, 0, p.z + fz * ahead), 1 - Math.exp(-dt * 5));
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
